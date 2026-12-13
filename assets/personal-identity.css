@@ -607,3 +607,67 @@ body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font
   .personal-home .opening-socials { padding-top: 10px; }
   .personal-home .opening-research .personal-intro { padding: 16px; }
 }
+
+/* Resource catalogues: the same visual language as the academic profile.
+   Existing list cards remain unchanged outside these explicitly scoped grids. */
+.personal-home .section-intro { color:#475569; font-size:.96rem; line-height:1.55; margin:4px 0 18px; max-width:90ch; }
+.personal-home .page-section > ul.resource-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
+  margin:12px 0 0 !important;
+}
+.personal-home .page-section > ul.dataset-grid { grid-template-columns:repeat(3,minmax(0,1fr)); flex:1; }
+.personal-home #Datasets, .personal-home #Software { display:flex; flex-direction:column; }
+.personal-home .page-section > ul.software-grid { flex:1; }
+.personal-home .page-section > ul.resource-grid > li {
+  margin:0 !important; min-width:0; padding:16px !important; border-radius:12px;
+}
+.personal-home .page-section > ul.resource-grid > li::before { content:none; }
+.personal-home .page-section > ul.resource-grid > li.resource-card { display:flex; flex-direction:column; gap:9px; }
+.personal-home .resource-heading { display:flex; align-items:center; gap:10px; }
+.personal-home .resource-heading .entry-icon {
+  position:static; transform:none; width:38px; height:38px; flex:none;
+}
+.personal-home .resource-heading .entry-icon .science-icon { width:23px; height:23px; }
+.personal-home .resource-title, .personal-home .resource-subtitle {
+  display:block; border:0; background:none; box-shadow:none; padding:0;
+  margin:0 !important; border-radius:0; color:#233d65; font-weight:700;
+}
+.personal-home .resource-title { font-size:1.11rem; line-height:1.3; }
+.personal-home .resource-subtitle { font-size:.91rem; line-height:1.35; }
+.personal-home .resource-card p { margin:0; font-size:.92rem; color:#334155; line-height:1.5; }
+.personal-home .resource-card .resource-note { color:#526882; font-size:.8rem; line-height:1.45; }
+.personal-home .resource-actions {
+  display:flex; flex-wrap:wrap; gap:8px; padding-top:11px;
+  margin-top:auto; border-top:1px solid #d5e0ed;
+}
+.personal-home .resource-actions .resource-action {
+  display:inline-flex; align-items:center; gap:5px; padding:7px 10px;
+  background:#eaf1fa; color:#254c83 !important; border:1px solid #c9d9ed;
+  border-radius:7px; font-size:.82rem; text-decoration:none !important;
+}
+.personal-home .resource-actions .resource-action:hover { background:#dceaff; border-color:#8caee0; }
+.personal-home .page-section > ul.project-grid > li { padding-left:64px !important; }
+.personal-home .page-section > ul.project-grid > li .entry-icon { top:18px; left:16px; transform:none; width:34px; height:34px; }
+.personal-home .project-grid .project-content { line-height:1.55; }
+.personal-home .catalog-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; margin:12px 0 22px; }
+.personal-home .catalog-category {
+  display:flex; flex-direction:column; gap:4px; padding:12px; border:1px solid #cfdaea;
+  background:#fff; border-radius:10px; color:#254c83 !important; font-size:.91rem; text-decoration:none !important;
+}
+.personal-home .catalog-category small { font-size:.8rem; font-weight:400; color:#526882; }
+.personal-home .catalog-category:hover { background:#edf4ff; border-color:#8caee0; }
+.personal-home .catalog-group-title { scroll-margin-top:16px; border-bottom:1px solid #d5e0ed !important; padding-bottom:7px !important; }
+@media screen and (max-width:980px) {
+  .personal-home .page-section > ul.resource-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .personal-home .page-section > ul.resource-grid > li { padding:14px !important; }
+  .personal-home .page-section > ul.project-grid > li { padding-left:60px !important; }
+  .personal-home .catalog-index { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media screen and (max-width:360px) {
+  .personal-home .catalog-index { grid-template-columns:minmax(0,1fr); }
+}
+@media print {
+  .personal-home .page-section > ul.resource-grid { display:block; }
+  .personal-home .page-section > ul.resource-grid > li { break-inside:avoid; margin:10px 0 !important; }
+  .personal-home .catalog-index { display:none; }
+}
