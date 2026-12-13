@@ -140,6 +140,31 @@ def audit_viewport(browser, base_url, width, height, output):
             issues.append("Homepage navigation has missing entries")
         if width >= 1280 and height >= 720 and nav["bottom"] > height+2:
             issues.append("Homepage navigation exceeds first desktop viewport")
+        # Verify the actual rendered geometry, not only the CSS declaration.
+        directions = page.evaluate("""() => {
+            const grid = document.querySelector('.research-topic-directions > .ri-tags');
+            if (!grid) return {count:0};
+            const style = getComputedStyle(grid);
+            const boxes = [...grid.querySelectorAll(':scope > .tag')].map(e => {
+                const b = e.getBoundingClientRect();
+                return {x:b.x,y:b.y,width:b.width,height:b.height,label:e.textContent.trim()};
+            });
+            return {count:boxes.length,display:style.display,columns:style.gridTemplateColumns,boxes};
+        }""")
+        measurements["emerging_directions"] = directions
+        if directions["count"] != 4 or directions.get("display") != "grid":
+            issues.append("Emerging directions must render as a grid of four tags")
+        else:
+            a,b,c,d = directions["boxes"]
+            if width > 380:
+                aligned = (abs(a["y"]-b["y"]) <= 2 and abs(c["y"]-d["y"]) <= 2
+                           and c["y"] > a["y"]+2 and abs(a["x"]-c["x"]) <= 2
+                           and abs(b["x"]-d["x"]) <= 2 and b["x"] > a["x"]+2
+                           and max(x["width"] for x in (a,b,c,d))-min(x["width"] for x in (a,b,c,d)) <= 2)
+                if not aligned:
+                    issues.append("Emerging directions are not arranged in two equal columns and two rows")
+            elif any(abs(x["x"]-a["x"]) > 2 for x in (b,c,d)) or not a["y"] < b["y"] < c["y"] < d["y"]:
+                issues.append("Emerging directions must stack at narrow mobile widths")
         # Use a real click to confirm that navigation targets are reachable.
         page.locator('.hero-links-grid a[href="#AcademicProfile"]').click()
         page.wait_for_function("() => location.hash === '#AcademicProfile'")
