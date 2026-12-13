@@ -114,12 +114,6 @@
   border: 1px solid currentColor;
   vertical-align: baseline;
 }
-.personal-home .domain-biological .entry-icon,
-.personal-home .domain-biological .domain-label { color: #17654e; background: #e6f4ec; border-color: #b6dcca; }
-.personal-home .domain-medical .entry-icon,
-.personal-home .domain-medical .domain-label { color: #96384e; background: #fcebf0; border-color: #edc4d0; }
-.personal-home .domain-forensic .entry-icon,
-.personal-home .domain-forensic .domain-label { color: #63468e; background: #f1ecf9; border-color: #d7c8ec; }
 
 /* Reinforce the baseline hover feedback, without treating static rows as links. */
 .personal-home .page-section > ul > li { transition: background .15s ease,border-color .15s ease,box-shadow .15s ease; }
@@ -211,13 +205,7 @@
 .personal-home .opening-navigation .hero-link span::after { content: none; }
 .personal-home .opening-navigation .hero-link:focus-visible { outline: 3px solid #153f95 !important; outline-offset: 3px; }
 
-/* Shared domain colors: the same scientific area has the same icon and accent. */
-.personal-home .domain-environment { --domain-ink: #466529; --domain-bg: #edf4e1; --domain-border: #cadbb4; }
-.personal-home .domain-energy { --domain-ink: #8a570d; --domain-bg: #fff2d6; --domain-border: #e7cd92; }
-.personal-home .domain-astro { --domain-ink: #3c51a1; --domain-bg: #e9edfc; --domain-border: #c5cfee; }
-.personal-home .domain-biological { --domain-ink: #17654e; --domain-bg: #e6f4ec; --domain-border: #b6dcca; }
-.personal-home .domain-medical { --domain-ink: #96384e; --domain-bg: #fcebf0; --domain-border: #edc4d0; }
-.personal-home .domain-forensic { --domain-ink: #63468e; --domain-bg: #f1ecf9; --domain-border: #d7c8ec; }
+/* Semantic domain classes identify scientific areas independently of presentation. */
 .personal-home .ri-tags .tag[class*="domain-"] { background: var(--domain-bg); border-color: var(--domain-border); color: var(--domain-ink); }
 .personal-home .ri-tags .tag[class*="domain-"] .science-icon { color: var(--domain-ink); }
 .personal-home .science-entry[class*="domain-"] .entry-icon,
@@ -389,14 +377,7 @@ body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font
   .personal-home .academic-content { display: block; }
 }
 
-/* Research taxonomy: colors group methods by scientific role, while application
-   colors remain domain-specific. Emerging topics use a separate semantic block. */
-.personal-home .method-transfer { --method-ink: #125c68; --method-bg: #e4f2f5; --method-border: #b7d7de; }
-.personal-home .method-supervision { --method-ink: #60447d; --method-bg: #f0ebf8; --method-border: #d7c8e9; }
-.personal-home .method-prediction { --method-ink: #244b86; --method-bg: #e8effb; --method-border: #c2d2ec; }
-.personal-home .method-open { --method-ink: #335b6e; --method-bg: #e8f1f5; --method-border: #c2d6e0; }
-.personal-home .method-practice { --method-ink: #425975; --method-bg: #e8eef5; --method-border: #c9d5e4; }
-.personal-home .method-physical { --method-ink: #795019; --method-bg: #fbf0df; --method-border: #e5d0ae; }
+/* Research taxonomy: semantic classes remain independent of the visual palette. */
 .personal-home .ri-tags .tag[class*="method-"] {
   color: var(--method-ink); background: var(--method-bg); border-color: var(--method-border);
 }
@@ -710,7 +691,7 @@ body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font
   .personal-home .dataset-details:not([open]) > .dataset-detail-body { display:grid; content-visibility:visible; }
 }
 
-/* Restrained slate palette; semantic domain colors remain unchanged. */
+/* Restrained slate surface palette. */
 body.personal-home {
   --bg: #c6d1de; --bg-accent: none;
   --panel: #dce5ef; --panel-strong: #edf2f7;
@@ -732,7 +713,6 @@ body.personal-home {
   background:#edf2f7; border-color:#b9c9d9;
 }
 .personal-home .qualification-content, .personal-home .career-current { background:#d4e0ed; }
-.personal-home .domain-remote { --domain-ink:#325e69; --domain-bg:#e1edf0; --domain-border:#b3cdd2; }
 .personal-home .opening-navigation .hero-link {
   background:#c9d9e7 !important; border:1px solid #96afc5 !important;
   color:#25465e !important; box-shadow:none !important;
@@ -879,4 +859,105 @@ body.personal-home {
 @media print {
   .personal-home .intro-narrative-grid { display:block; }
   .personal-home .intro-narrative { background:none; border:0; padding:0 0 8px; }
+}
+
+/* Unified visual system.
+   Color identifies component role, not scientific discipline. All domain and
+   method classes remain semantic metadata. External brand logos are unchanged.
+   Static labels and facts use the information surface; navigation and real
+   links use the action surface. The same tokens apply across every section. */
+body.personal-home {
+  --info-bg:#edf2f7;
+  --info-ink:#25465e;
+  --info-border:#b4c4d4;
+  --icon-ink:#385b76;
+  --action-bg:#25465e;
+  --action-ink:#edf2f7;
+  --action-hover:#19394f;
+  --action-focus:#365c78;
+  --row-hover:#dce7f1;
+  --row-border:#8ca5ba;
+  --domain-ink:var(--info-ink);
+  --domain-bg:var(--info-bg);
+  --domain-border:var(--info-border);
+  --method-ink:var(--info-ink);
+  --method-bg:var(--info-bg);
+  --method-border:var(--info-border);
+}
+.personal-home .opening-research .ri-tags .tag,
+.personal-home .identity-specialization,
+.personal-home .science-entry .domain-label,
+.personal-home .science-entry .entry-icon,
+.personal-home .dataset-facts > div {
+  color:var(--info-ink); background:var(--info-bg);
+  border-color:var(--info-border);
+}
+.personal-home .ri-tags .tag .science-icon,
+.personal-home .identity-specialization .science-icon,
+.personal-home .science-entry .entry-icon .science-icon {
+  color:var(--icon-ink);
+}
+.personal-home .science-entry .domain-label { font-weight:600; }
+.personal-home .intro-narrative,
+.personal-home .qualification-content { background:var(--info-bg); border-color:var(--info-border); }
+.personal-home .opening-navigation .hero-link {
+  color:var(--action-ink) !important; background:var(--action-bg) !important;
+  border-color:var(--action-bg) !important; box-shadow:none !important;
+}
+.personal-home .opening-navigation .hero-link:hover,
+.personal-home .opening-navigation .hero-link:focus-visible {
+  color:var(--action-ink) !important; background:var(--action-hover) !important;
+  border-color:var(--action-hover) !important;
+}
+.personal-home .catalog-category,
+.personal-home .service-card,
+.personal-home .resource-actions .resource-action {
+  color:var(--info-ink) !important; background:#d0deea; border-color:#a6bacd;
+}
+.personal-home .resource-actions .resource-action:hover,
+.personal-home .catalog-category:hover,
+.personal-home .service-card:hover {
+  background:#bfd2e2; border-color:var(--row-border);
+}
+.personal-home .page-section > ul > li:focus-within,
+.personal-home .career-stage:hover {
+  background:var(--row-hover); border-color:var(--row-border);
+}
+.personal-home a[href]:focus-visible,
+.personal-home .opening-navigation .hero-link:focus-visible,
+.personal-home .dataset-details summary:focus-visible {
+  outline:2px solid var(--action-focus) !important; outline-offset:3px;
+}
+.personal-home .career-current::before,
+.personal-home .page-section > ul > li:focus-within::before {
+  background:var(--action-bg); border-color:var(--action-bg);
+}
+.personal-home .page-section > ul > li a[href]:not(:has(img)) {
+  text-decoration-color:#385b7680 !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  /* Information labels are not controls and do not imitate interactive hover. */
+  .personal-home .opening-research .ri-tags .tag:hover {
+    background:var(--info-bg); color:var(--info-ink);
+    border-color:var(--info-border); transform:none; cursor:default;
+  }
+  .personal-home .opening-research .ri-tags .tag:hover .science-icon { color:var(--icon-ink); }
+  /* Retain row tracking while reading, without recoloring scientific icons. */
+  .personal-home .page-section > ul > li:hover {
+    background:var(--row-hover); border-color:var(--row-border);
+    box-shadow:inset 3px 0 var(--action-focus),0 4px 12px #24364b12;
+  }
+  .personal-home .page-section > ul > li:hover::before,
+  .personal-home .career-stage:hover::before {
+    background:var(--action-bg); box-shadow:0 0 0 3px #385b7625;
+  }
+  .personal-home .page-section > ul > li.science-entry:hover .entry-icon {
+    color:var(--info-ink); background:var(--info-bg); border-color:var(--info-border);
+  }
+  .personal-home .page-section > ul > li.science-entry:hover .entry-icon .science-icon {
+    color:var(--icon-ink);
+  }
+}
+@media print {
+  .personal-home .opening-navigation .hero-link { color:#203348 !important; background:#edf2f7 !important; }
 }
