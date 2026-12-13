@@ -131,7 +131,7 @@
   display: block; width: clamp(120px,20vh,190px); max-width: 100%; height: auto;
   border-radius: 10px; border: 1px solid #c9d7e8;
 }
-.personal-home .identity-text { min-width: 0; }
+.personal-home .identity-text { min-width: 0; overflow-wrap: anywhere; }
 .personal-home .identity-text h1 { font-size: clamp(1.35rem,1.65vw,1.65rem) !important; margin: 0 0 6px !important; }
 .personal-home .identity-role { margin: 0; font-size: .96rem; font-weight: 700; line-height: 1.3; }
 .personal-home .identity-affiliation { margin: 5px 0 3px; font-size: .9rem; line-height: 1.3; }
@@ -183,7 +183,7 @@
 .personal-home .opening-navigation .hero-link:focus-visible { outline: 3px solid #153f95 !important; outline-offset: 3px; }
 
 /* Shared domain colors: the same scientific area has the same icon and accent. */
-.personal-home .domain-environment { --domain-ink: #17654e; --domain-bg: #e4f3e8; --domain-border: #b6dcca; }
+.personal-home .domain-environment { --domain-ink: #466529; --domain-bg: #edf4e1; --domain-border: #cadbb4; }
 .personal-home .domain-energy { --domain-ink: #8a570d; --domain-bg: #fff2d6; --domain-border: #e7cd92; }
 .personal-home .domain-astro { --domain-ink: #3c51a1; --domain-bg: #e9edfc; --domain-border: #c5cfee; }
 .personal-home .domain-biological { --domain-ink: #17654e; --domain-bg: #e6f4ec; --domain-border: #b6dcca; }
@@ -230,7 +230,7 @@
   }
   .personal-home .opening-navigation .hero-link { min-height: 58px !important; gap: 4px; border-radius: 9px; }
   .personal-home .opening-navigation .hero-link .material-icons { font-size: 21px; }
-  .personal-home .opening-navigation .hero-link span { font-size: .75rem !important; }
+  .personal-home .opening-navigation .hero-link span { font-size: .75rem !important; overflow-wrap: anywhere; }
   .personal-home .opening-research { padding: 12px; }
   .personal-home .opening-research .ri-columns { grid-template-columns: 1fr; gap: 10px; }
   .personal-home .opening-research .tag { font-size: .82rem; }
