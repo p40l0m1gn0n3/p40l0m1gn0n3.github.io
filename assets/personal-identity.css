@@ -1,3 +1,37 @@
+/* list cards */
+.personal-home .page-section > ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 10px 0 18px 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.personal-home .page-section > ul > li {
+  position: relative;
+  padding: 12px 14px 12px 34px !important;
+  margin: 10px 0 !important;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-soft);
+}
+.personal-home .page-section > ul > li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.28);
+}
+.personal-home .page-section > ul > li:hover::before {
+  background: linear-gradient(135deg, var(--button-grad-1), var(--button-grad-2));
+}
+
+
 /* Personal homepage enhancements — additive and scoped.
    Retains custom.css, legacy layout, colors, typography and all existing content.
    Remove this stylesheet link and the added markup to restore the baseline. */
@@ -52,9 +86,9 @@
   transition: color .15s ease, transform .15s ease;
 }
 .personal-home .ri-tags .tag .science-icon { width: 16px; height: 16px; margin-right: 5px; }
-.personal-home > h2 .science-icon,
-.personal-home > h3 .science-icon { margin-right: 8px; width: 19px; height: 19px; }
-.personal-home > ul > li.science-entry { padding-left: 64px !important; }
+.personal-home .page-section > h2 .science-icon,
+.personal-home .page-section > h3 .science-icon { margin-right: 8px; width: 19px; height: 19px; }
+.personal-home .page-section > ul > li.science-entry { padding-left: 64px !important; }
 .personal-home .entry-icon {
   position: absolute;
   top: 50%;
@@ -88,17 +122,17 @@
 .personal-home .domain-forensic .domain-label { color: #63468e; background: #f1ecf9; border-color: #d7c8ec; }
 
 /* Reinforce the baseline hover feedback, without treating static rows as links. */
-.personal-home > ul > li { transition: background .15s ease,border-color .15s ease,box-shadow .15s ease; }
-.personal-home > ul > li:focus-within { border-color: #88b0e8; background: #edf5ff; }
-.personal-home > ul > li:focus-within::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
-.personal-home > ul > li a[href]:not(:has(img)) { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: #2563eb70 !important; }
-.personal-home > ul > li a[href]:hover { text-decoration-color: currentColor !important; }
-.personal-home > ul > li a:not([href]) { color: var(--text) !important; cursor: text; }
+.personal-home .page-section > ul > li { transition: background .15s ease,border-color .15s ease,box-shadow .15s ease; }
+.personal-home .page-section > ul > li:focus-within { border-color: #88b0e8; background: #edf5ff; }
+.personal-home .page-section > ul > li:focus-within::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
+.personal-home .page-section > ul > li a[href]:not(:has(img)) { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: #2563eb70 !important; }
+.personal-home .page-section > ul > li a[href]:hover { text-decoration-color: currentColor !important; }
+.personal-home .page-section > ul > li a:not([href]) { color: var(--text) !important; cursor: text; }
 .personal-home a[href]:focus-visible { outline: 2px solid #2563eb !important; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .personal-home > ul > li:hover { background: #eef5ff; border-color: #96b5e7; box-shadow: inset 3px 0 #3975cf,0 6px 16px #173a7010; }
-  .personal-home > ul > li:hover::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
-  .personal-home > ul > li.science-entry:hover .entry-icon { color: #fff; background: #2563eb; border-color: #2563eb; }
+  .personal-home .page-section > ul > li:hover { background: #eef5ff; border-color: #96b5e7; box-shadow: inset 3px 0 #3975cf,0 6px 16px #173a7010; }
+  .personal-home .page-section > ul > li:hover::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
+  .personal-home .page-section > ul > li.science-entry:hover .entry-icon { color: #fff; background: #2563eb; border-color: #2563eb; }
   .personal-home .ri-tags .tag:hover .science-icon { color: var(--link-hover); }
 }
 
@@ -265,7 +299,6 @@
   margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #c5d6e9;
   color: #234f87; font-size: .88rem; font-weight: 700; line-height: 1.4;
 }
-.personal-home .mobile-research-cue { display: none; }
 .personal-home #ResearchOverview { scroll-margin-top: 12px; }
 @media screen and (max-width: 980px) {
   .personal-home .opening-scene {
@@ -284,13 +317,6 @@
     box-shadow: var(--shadow);
   }
   .personal-home .identity-specialization { margin: 6px 0 0; padding-top: 6px; font-size: .79rem; }
-  .personal-home .mobile-research-cue {
-    display: inline-flex; align-self: center; align-items: center; justify-content: center;
-    gap: 7px; padding: 12px 10px; min-height: 44px;
-    color: #315a91 !important; font-size: .86rem; text-decoration: underline !important;
-    text-underline-offset: 3px;
-  }
-  .personal-home .mobile-research-cue span { font-size: 1.1rem; }
   .personal-home .opening-research { box-shadow: var(--shadow); }
   .personal-home .opening-socials a { min-height: 36px; }
 }
@@ -299,5 +325,72 @@
 }
 @media print {
   .personal-home .opening-cover { display: contents; }
-  .personal-home .mobile-research-cue { display: none; }
+  }
+
+/* Unified typography: Nunito for all visible text, Material Icons for glyphs only. */
+body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font-weight: 400; }
+.personal-home :is(h1,h2,h3,h4,h5,h6) { font-family: inherit; letter-spacing: -.012em; font-weight: 700; }
+.personal-home .identity-text h1 { font-weight: 800; }
+.personal-home .identity-role, .personal-home .identity-specialization,
+.personal-home .hero-link span { font-weight: 700; }
+.personal-home .tag, .personal-home .expertise-block > b,
+.personal-home .ri-col > b { font-weight: 600; }
+.personal-home .personal-intro p { margin: 0 0 .65em; line-height: 1.5; }
+.personal-home .personal-intro p:last-child { margin-bottom: 0; }
+.personal-home .research-details { min-width: 0; }
+
+/* True content boundaries. Short sections occupy a viewport; long sections
+   grow naturally. No clipping, scroll hijacking or fixed content heights. */
+.personal-home .academic-content { display: flex; flex-direction: column; gap: 24px; }
+.personal-home .page-section {
+  box-sizing: border-box;
+  min-height: calc(100vh - 24px);
+  min-height: calc(100svh - 24px);
+  scroll-margin-top: 12px;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 26px);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: #f5f9fe;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.personal-home .page-section > h2,
+.personal-home .page-section > h3,
+.personal-home .page-section > h4 {
+  display: flex; align-items: center; justify-content: flex-start;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  padding: 0; margin: 18px 0 10px !important;
+  color: #1e3a8a;
+}
+.personal-home .page-section > h2 { font-size: 1.5rem; border-bottom: 1px solid #ccdbea; padding-bottom: 8px; }
+.personal-home .page-section > h3 { font-size: 1.13rem; }
+.personal-home .page-section > h4 { font-size: 1rem; color: var(--muted); font-weight: 700; }
+.personal-home .page-section > br { display: none; }
+.personal-home .page-section > ul { margin: 8px 0 20px !important; }
+.personal-home .page-section > ul > li { font-size: .95rem; line-height: 1.5; }
+.personal-home .section-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.personal-home .section-actions a { padding: 7px 12px; font-size: .85rem; }
+.personal-home .section-next-link { border: 1px solid #c9d9f4; border-radius: 10px; background: #eaf2ff; }
+@media screen and (max-width: 980px) {
+  .personal-home .opening-cover { min-height: calc(100vh - 20px); min-height: calc(100svh - 20px); }
+  .personal-home .opening-research { display: flex; flex-direction: column; gap: 20px; padding: 0; background: none; border: 0; box-shadow: none; }
+  .personal-home .opening-research .personal-intro,
+  .personal-home .research-details {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: calc(100vh - 24px); min-height: calc(100svh - 24px);
+    margin: 0; padding: 14px; background: #f5f9fe;
+    border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-soft);
+  }
+  .personal-home .opening-research .personal-intro { border-left: 4px solid #2563eb; }
+  .personal-home .research-details .ri-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .personal-home .page-section { padding: 12px; border-radius: 16px; }
+  .personal-home .page-section > h2 { font-size: 1.3rem; }
+  .personal-home .page-section > ul > li { padding: 10px 12px 10px 30px !important; }
+  .personal-home .page-section > ul > li.science-entry { padding-left: 64px !important; }
+}
+@media print {
+  .personal-home .page-section { min-height: 0; padding: 0; border: 0; background: #fff; box-shadow: none; }
+  .personal-home .section-actions { display: none; }
+  .personal-home .academic-content { display: block; }
 }
