@@ -1,0 +1,53 @@
+name: Responsive website audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'Paolo Mignone* Home Page_files/**'
+      - '.github/scripts/responsive_audit.py'
+      - '.github/workflows/responsive-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: responsive-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit, chrome]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser testing framework
+        run: python -m pip install playwright==1.56.0
+      - name: Install browser
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Audit layout and navigation
+        shell: bash
+        run: |
+          extra=()
+          if [[ "${{ matrix.browser }}" == "chromium" ]]; then
+            extra+=(--catalogue)
+          fi
+          python .github/scripts/responsive_audit.py --browser "${{ matrix.browser }}" "${extra[@]}"
+      - name: Upload screenshots and JSON results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-audit-${{ matrix.browser }}
+          path: audit-results/${{ matrix.browser }}/
+          if-no-files-found: warn
+          retention-days: 14
