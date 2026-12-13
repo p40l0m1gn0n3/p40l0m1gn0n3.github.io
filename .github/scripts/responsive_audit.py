@@ -116,7 +116,7 @@ def audit_viewport(browser, base_url, width, height, output):
                     lastActionBottom:Math.max(...actions.map(e=>e.getBoundingClientRect().bottom))};
         }""")
         measurements["datasets"] = dataset
-        if dataset["actions"] != 7 or dataset["descriptions"] != 3:
+        if dataset["actions"] != 8 or dataset["descriptions"] != 3:
             issues.append("Dataset actions or expandable descriptions missing")
         if width >= 1280 and height >= 720 and not dataset["visible"]:
             issues.append(f"Desktop dataset actions exceed first viewport: {dataset['lastActionBottom']:.1f}px")
@@ -168,6 +168,7 @@ def catalogue_diagnostics(browser):
         ctx = browser.new_context()
         p = ctx.new_page()
         attempts = []
+        public_description = None
         try:
             for n in (1, 2):
                 try:
@@ -186,11 +187,20 @@ def catalogue_diagnostics(browser):
                     attempts.append({"attempt": n, "status": response.status if response else None,
                                      "final_url": safe_location(p.url), "redirect_chain": chain,
                                      "dataset_path_reached": reached})
+                    if reached:
+                        # Read only public CKAN dataset description, not session data.
+                        for selector in (".notes.embedded-content", ".module-content .notes", "[property=\"dct:description\"]", "meta[name=\"description\"]"):
+                            node = p.locator(selector).first
+                            if node.count():
+                                value = node.get_attribute("content") if selector.startswith("meta") else node.inner_text()
+                                public_description = (value or "").strip()[:12000]
+                                if public_description:
+                                    break
                 except Exception as exc:
                     attempts.append({"attempt": n, "error_type": type(exc).__name__})
         finally:
             ctx.close()
-        results.append({"requested": url, "attempts": attempts})
+        results.append({"requested": url, "attempts": attempts, "public_description": public_description})
     return results
 
 
@@ -221,6 +231,7 @@ def main():
                     print("  " + issue, flush=True)
             if args.catalogue:
                 report["catalogue_diagnostics"] = catalogue_diagnostics(browser)
+                print(json.dumps(report["catalogue_diagnostics"], ensure_ascii=False), flush=True)
             browser.close()
         (output / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         failures = sum(bool(v["issues"]) for v in report["viewports"])
