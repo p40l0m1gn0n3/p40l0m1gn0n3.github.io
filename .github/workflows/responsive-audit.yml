@@ -20,7 +20,9 @@ concurrency:
 
 jobs:
   browser-audit:
-    runs-on: ubuntu-latest
+    # Pin a supported OS for the pinned Playwright release; ubuntu-latest
+    # can migrate to a distribution before its browser binaries are available.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
