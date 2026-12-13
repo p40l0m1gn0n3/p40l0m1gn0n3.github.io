@@ -797,3 +797,14 @@ body.personal-home {
 @media print {
   body.personal-home, .personal-home .page-section, .personal-home .opening-scene { background:#fff !important; }
 }
+
+/* Catalogue indices are navigation, not productivity metrics. */
+.personal-home .catalog-category {
+  flex-direction:row; align-items:center; gap:9px;
+  min-height:54px; font-weight:600; line-height:1.35;
+}
+.personal-home .catalog-category .science-icon {
+  width:19px; height:19px; flex:0 0 19px; color:#385b76;
+}
+.personal-home .catalog-category span { min-width:0; overflow-wrap:anywhere; }
+.personal-home .catalog-category:focus-visible { outline:2px solid #385b76; outline-offset:3px; }
