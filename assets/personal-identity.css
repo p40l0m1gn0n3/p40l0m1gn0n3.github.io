@@ -1,0 +1,151 @@
+/* Personal homepage enhancements — additive and scoped.
+   Retains custom.css, legacy layout, colors, typography and all existing content.
+   Remove this stylesheet link and the added markup to restore the baseline. */
+.personal-home .personal-intro {
+  position: relative;
+  margin: 6px 0 12px;
+  padding: 10px 14px;
+  background: linear-gradient(110deg, #e8f1fb, #f8fbff);
+  border: 1px solid #c8d8ec;
+  border-left: 4px solid #2563eb;
+  border-radius: 9px;
+  text-align: left;
+}
+.personal-home .personal-intro h2 {
+  display: block;
+  margin: 0 0 5px !important;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #1e3a8a;
+  font-size: clamp(1.02rem,1.4vw,1.22rem);
+  line-height: 1.25;
+}
+.personal-home .personal-intro p {
+  margin: 0;
+  font-size: .91rem;
+  line-height: 1.5;
+  color: #334155;
+}
+.personal-home .profile-affiliation {
+  margin: 5px 0 9px;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+.personal-home .profile-affiliation a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* Shared SVG vocabulary: lightweight, no extra web fonts or requests. */
+.personal-home .science-icon {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--link);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+  transition: color .15s ease, transform .15s ease;
+}
+.personal-home .ri-tags .tag .science-icon { width: 16px; height: 16px; margin-right: 5px; }
+.personal-home > h2 .science-icon,
+.personal-home > h3 .science-icon { margin-right: 8px; width: 19px; height: 19px; }
+.personal-home > ul > li.science-entry { padding-left: 64px !important; }
+.personal-home .entry-icon {
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  background: #e8f0fd;
+  border: 1px solid #c9d9f0;
+  color: #2453a5;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.personal-home .entry-icon .science-icon { color: inherit; width: 19px; height: 19px; }
+.personal-home .domain-label {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: .79rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  vertical-align: baseline;
+}
+.personal-home .domain-biological .entry-icon,
+.personal-home .domain-biological .domain-label { color: #17654e; background: #e6f4ec; border-color: #b6dcca; }
+.personal-home .domain-medical .entry-icon,
+.personal-home .domain-medical .domain-label { color: #96384e; background: #fcebf0; border-color: #edc4d0; }
+.personal-home .domain-forensic .entry-icon,
+.personal-home .domain-forensic .domain-label { color: #63468e; background: #f1ecf9; border-color: #d7c8ec; }
+
+/* Reinforce the baseline hover feedback, without treating static rows as links. */
+.personal-home > ul > li { transition: background .15s ease,border-color .15s ease,box-shadow .15s ease; }
+.personal-home > ul > li:focus-within { border-color: #88b0e8; background: #edf5ff; }
+.personal-home > ul > li:focus-within::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
+.personal-home > ul > li a[href]:not(:has(img)) { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: #2563eb70 !important; }
+.personal-home > ul > li a[href]:hover { text-decoration-color: currentColor !important; }
+.personal-home > ul > li a:not([href]) { color: var(--text) !important; cursor: text; }
+.personal-home a[href]:focus-visible { outline: 2px solid #2563eb !important; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .personal-home > ul > li:hover { background: #eef5ff; border-color: #96b5e7; box-shadow: inset 3px 0 #3975cf,0 6px 16px #173a7010; }
+  .personal-home > ul > li:hover::before { background: #2563eb; box-shadow: 0 0 0 3px #2563eb30; }
+  .personal-home > ul > li.science-entry:hover .entry-icon { color: #fff; background: #2563eb; border-color: #2563eb; }
+  .personal-home .ri-tags .tag:hover .science-icon { color: var(--link-hover); }
+}
+
+/* Desktop: the existing hero becomes a complete opening scene.
+   A minimum height allows content to expand naturally on short screens or zoom. */
+@media screen and (min-width:981px) {
+  .personal-home > table:first-of-type {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 20px);
+    min-height: calc(100svh - 20px);
+    margin-bottom: 24px;
+  }
+  .personal-home .hero-links-grid { width: min(100%, 700px); gap: 10px; }
+  .personal-home .hero-links-grid > .hero-link {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 7px 4px;
+  }
+  .personal-home .hero-links-grid > .hero-link span {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(10px,1vw,13px);
+    white-space: normal;
+    line-height: 1.2;
+    pointer-events: none;
+    text-align: center;
+  }
+  .personal-home .hero-links-grid > .hero-link span::after { content: none; }
+  .personal-home .hero-links-grid > .hero-link:hover span,
+  .personal-home .hero-links-grid > .hero-link:focus-visible span { transform: none; }
+}
+@media (max-width: 520px) {
+  .personal-home .personal-intro { padding: 9px 11px; }
+  .personal-home .personal-intro p { font-size: .87rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-home { scroll-behavior: auto; }
+  .personal-home *, .personal-home *::before, .personal-home *::after { transition: none !important; }
+}
+@media print {
+  .personal-home .personal-intro { background: #fff; }
+  .personal-home .entry-icon { background: #fff; }
+}
