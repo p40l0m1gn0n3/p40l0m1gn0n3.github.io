@@ -258,3 +258,46 @@
   .personal-home .personal-intro { background: #fff; }
   .personal-home .entry-icon { background: #fff; }
 }
+
+/* Scientific positioning and complete mobile landing scene. */
+.personal-home .opening-cover { display: contents; }
+.personal-home .identity-specialization {
+  margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #c5d6e9;
+  color: #234f87; font-size: .88rem; font-weight: 700; line-height: 1.4;
+}
+.personal-home .mobile-research-cue { display: none; }
+.personal-home #ResearchOverview { scroll-margin-top: 12px; }
+@media screen and (max-width: 980px) {
+  .personal-home .opening-scene {
+    padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0;
+  }
+  .personal-home .opening-grid {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .personal-home .opening-cover {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: calc(100vh - 24px);
+    min-height: calc(100svh - 24px);
+    gap: clamp(12px, 2.4vh, 22px); padding: 12px;
+    background: linear-gradient(180deg,#fff,#f8fbff);
+    border: 1px solid var(--border-strong); border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .personal-home .identity-specialization { margin: 6px 0 0; padding-top: 6px; font-size: .79rem; }
+  .personal-home .mobile-research-cue {
+    display: inline-flex; align-self: center; align-items: center; justify-content: center;
+    gap: 7px; padding: 12px 10px; min-height: 44px;
+    color: #315a91 !important; font-size: .86rem; text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+  .personal-home .mobile-research-cue span { font-size: 1.1rem; }
+  .personal-home .opening-research { box-shadow: var(--shadow); }
+  .personal-home .opening-socials a { min-height: 36px; }
+}
+@media screen and (max-width: 360px) {
+  .personal-home .opening-cover { padding: 8px; }
+}
+@media print {
+  .personal-home .opening-cover { display: contents; }
+  .personal-home .mobile-research-cue { display: none; }
+}
