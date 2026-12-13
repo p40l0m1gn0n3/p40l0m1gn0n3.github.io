@@ -808,3 +808,42 @@ body.personal-home {
 }
 .personal-home .catalog-category span { min-width:0; overflow-wrap:anywhere; }
 .personal-home .catalog-category:focus-visible { outline:2px solid #385b76; outline-offset:3px; }
+
+/* Balanced research overview: four equal semantic groups, flexible chip rows.
+   Tags grow within each wrapped row, not by stretching their text or icons. */
+.personal-home .research-topic-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:18px; row-gap:10px; align-items:start;
+}
+.personal-home .research-topic { min-width:0; }
+.personal-home .research-topic:nth-child(n+3) {
+  border-top:1px solid var(--home-divider); padding-top:10px;
+}
+.personal-home .research-topic .ri-tags { display:flex; flex-wrap:wrap; align-items:stretch; }
+.personal-home .opening-research .research-topic .tag {
+  flex:1 1 auto; justify-content:center; text-align:center;
+  min-width:0; max-width:100%;
+}
+.personal-home .research-topic .tag .science-icon { flex:0 0 16px; }
+@media screen and (min-width:981px) {
+  .personal-home .opening-profile .scene-portrait {
+    width:clamp(195px,29vh,235px); max-width:100%;
+  }
+}
+@media screen and (min-width:981px) and (max-height:740px) {
+  .personal-home .opening-profile .scene-portrait {
+    width:clamp(175px,27vh,205px);
+  }
+  .personal-home .research-topic-grid { row-gap:8px; }
+  .personal-home .research-topic:nth-child(n+3) { padding-top:8px; }
+}
+@media screen and (max-width:980px) {
+  .personal-home .research-topic-grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .personal-home .research-topic + .research-topic {
+    border-top:1px solid var(--home-divider); padding-top:12px;
+  }
+  .personal-home .opening-profile .scene-portrait { width:clamp(92px,29vw,140px); }
+}
+@media screen and (max-width:360px) {
+  .personal-home .opening-profile .scene-portrait { width:clamp(88px,27vw,100px); }
+}
