@@ -395,6 +395,7 @@ body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font
 .personal-home .method-supervision { --method-ink: #60447d; --method-bg: #f0ebf8; --method-border: #d7c8e9; }
 .personal-home .method-prediction { --method-ink: #244b86; --method-bg: #e8effb; --method-border: #c2d2ec; }
 .personal-home .method-open { --method-ink: #335b6e; --method-bg: #e8f1f5; --method-border: #c2d6e0; }
+.personal-home .method-practice { --method-ink: #425975; --method-bg: #e8eef5; --method-border: #c9d5e4; }
 .personal-home .method-physical { --method-ink: #795019; --method-bg: #fbf0df; --method-border: #e5d0ae; }
 .personal-home .ri-tags .tag[class*="method-"] {
   color: var(--method-ink); background: var(--method-bg); border-color: var(--method-border);
