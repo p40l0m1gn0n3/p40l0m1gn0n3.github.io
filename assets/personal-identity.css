@@ -709,3 +709,91 @@ body.personal-home { font-family: Nunito, system-ui, sans-serif !important; font
 @media print {
   .personal-home .dataset-details:not([open]) > .dataset-detail-body { display:grid; content-visibility:visible; }
 }
+
+/* Restrained slate palette; semantic domain colors remain unchanged. */
+body.personal-home {
+  --bg: #c6d1de; --bg-accent: none;
+  --panel: #dce5ef; --panel-strong: #edf2f7;
+  --text: #203348; --muted: #43586b;
+  --border: #c2cedb; --border-strong: #abbccd;
+  --link: #275379; --link-hover: #173c60;
+  --shadow: 0 5px 16px #24364b12; --shadow-soft: 0 2px 6px #24364b0b;
+  --button-grad-1: #456a88; --button-grad-2: #25465e;
+  --hr: #b7c5d5;
+}
+.personal-home .opening-scene {
+  --home-surface:#dce5ef; --home-divider:#b7c6d6;
+  --home-heading:#233d56; --home-copy:#263d50;
+}
+.personal-home .page-section { background:#dce5ef; }
+.personal-home .profile-panel { background:#e4ebf3; border-color:#b9c9d9; }
+.personal-home .career-stage, .personal-home .service-card,
+.personal-home .catalog-category, .personal-home .opening-socials a {
+  background:#edf2f7; border-color:#b9c9d9;
+}
+.personal-home .qualification-content, .personal-home .career-current { background:#d4e0ed; }
+.personal-home .domain-remote { --domain-ink:#325e69; --domain-bg:#e1edf0; --domain-border:#b3cdd2; }
+.personal-home .opening-navigation .hero-link {
+  background:#c9d9e7 !important; border:1px solid #96afc5 !important;
+  color:#25465e !important; box-shadow:none !important;
+}
+.personal-home .opening-navigation .hero-link :is(i,span) { color:inherit !important; }
+.personal-home .opening-navigation .hero-link:hover,
+.personal-home .opening-navigation .hero-link:focus-visible {
+  background:#b8cddd !important; color:#18394e !important;
+  border-color:#6587a2 !important; text-decoration:none !important;
+}
+.personal-home .opening-navigation .hero-link span { font-weight:700; }
+.personal-home .page-section > h2 {
+  justify-content:center; text-align:center; gap:9px;
+  color:#25465e; border-bottom-color:#b7c6d6; font-weight:700;
+  margin-top:8px !important; padding-bottom:12px;
+}
+.personal-home .page-section > h2 .science-icon { margin-right:0; color:inherit; }
+.personal-home .section-actions { justify-content:space-between; min-height:24px; }
+.personal-home .section-actions a {
+  display:inline-flex; align-items:center; gap:5px; padding:3px 0 !important;
+  color:#385b76 !important; background:transparent !important; border:0 !important;
+  box-shadow:none !important; font-size:.82rem; font-weight:600; border-radius:3px;
+  text-decoration:underline !important; text-underline-offset:3px;
+}
+.personal-home .section-actions .science-icon { width:15px; height:15px; color:inherit; }
+.personal-home .page-section > ul > li:hover,
+.personal-home .page-section > ul > li:focus-within { background:#e1ebf5; border-color:#93abc1; }
+.personal-home .resource-actions .resource-action {
+  color:#25465e !important; background:#d6e2ed; border-color:#b0c2d4;
+}
+.personal-home .catalog-category:hover, .personal-home .service-card:hover,
+.personal-home .career-stage:hover { background:#d7e4f0; border-color:#8ba8c0; }
+.personal-home #Datasets .dataset-grid:not(:has(details[open])) { flex:0 0 auto; align-items:stretch; }
+.personal-home #Datasets .dataset-grid:not(:has(details[open])) .resource-actions { margin-top:auto; }
+.personal-home .identity-heading .identity-specialization { margin:0; max-width:100%; align-self:stretch; }
+.personal-home .identity-specialization span { min-width:0; }
+@media screen and (min-width:1101px) {
+  .personal-home #Datasets .dataset-grid { margin:auto 0 !important; }
+  .personal-home #Datasets .dataset-grid:has(details[open]) { margin:12px 0 0 !important; }
+}
+@media screen and (max-width:980px) {
+  .personal-home .opening-cover,
+  .personal-home .opening-research .personal-intro,
+  .personal-home .research-details { background:#dce5ef; }
+  .personal-home .identity-heading {
+    display:grid; grid-template-columns:auto minmax(0,1fr);
+    gap:10px 12px; align-items:center;
+  }
+  .personal-home .identity-heading .identity-specialization {
+    grid-column:1 / -1; justify-content:center; font-size:.84rem;
+    padding:7px 8px; text-align:center;
+  }
+  .personal-home .identity-specialization span { white-space:nowrap; }
+  .personal-home .opening-cover { justify-content:space-evenly; }
+}
+@media screen and (max-width:360px) {
+  .personal-home .identity-heading .identity-specialization { font-size:.75rem; gap:4px; padding:6px 3px; }
+}
+@media screen and (max-width:300px) {
+  .personal-home .identity-specialization span { white-space:normal; }
+}
+@media print {
+  body.personal-home, .personal-home .page-section, .personal-home .opening-scene { background:#fff !important; }
+}
