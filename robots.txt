@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://p40l0m1gn0n3.github.io/sitemap.xml
